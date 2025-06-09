@@ -1,0 +1,66 @@
+CREATE TABLE tbl_acr (
+    Name VARCHAR(50), 
+    Birth DATE,
+    Daily_time_spent INT,
+    Channel VARCHAR(50), 
+    Types_of_programs TEXT,
+    Number_of_profiles INT,
+    Streaming TEXT, 
+    Videogame BOOLEAN,
+    Cliques_em_anuncios INT,
+    Endereco_IP VARCHAR(45),
+    TV_Model VARCHAR(50) 
+);
+
+CREATE TABLE tbl_device (
+    SamsungAccont_id INT PRIMARY KEY,
+    Email VARCHAR(100),
+    Name VARCHAR(50),
+    Model VARCHAR(50), 
+    Daily_time_spent INT,
+    Apps TEXT, -- Can contain multiple app names
+    IP_Endereco VARCHAR(45),
+    Sistema_Operacional VARCHAR(50), 
+    FOREIGN KEY (SamsungAccont_id) REFERENCES tbl_acr(SamsungAccont_id)
+);
+
+CREATE TABLE tbl_wallet (
+    SamsungAccont_id INT PRIMARY KEY,
+    Numero_cartoes_credito INT,
+    Bandeira_mais_usada VARCHAR(20),
+    Total_pagamentos DECIMAL(10,2),
+    Numero_de_compras INT,
+    FOREIGN KEY (SamsungAccont_id) REFERENCES tbl_acr(SamsungAccont_id)
+);
+    Daily_time_spent INT,
+    Channel VARCHAR(50), 
+    Types_of_programs TEXT,
+    Number_of_profiles INT,
+    Streaming TEXT, 
+    Videogame BOOLEAN,
+    Cliques_em_anuncios INT,
+    Endereco_IP VARCHAR(45),
+    TV_Model VARCHAR(50) 
+);
+
+CREATE TABLE tbl_device (
+    SamsungAccont_id INT PRIMARY KEY,
+    Email VARCHAR(100),
+    Name VARCHAR(50),
+    Model VARCHAR(50), 
+    Daily_time_spent INT,
+    Apps TEXT, -- Can contain multiple app names
+    IP_Endereco VARCHAR(45),
+    Sistema_Operacional VARCHAR(50), 
+    FOREIGN KEY (SamsungAccont_id) REFERENCES tbl_acr(SamsungAccont_id)
+);
+
+CREATE TABLE tbl_wallet (
+    SamsungAccont_id INT PRIMARY KEY,
+    Numero_cartoes_credito INT,
+    Bandeira_mais_usada VARCHAR(20),
+    Total_pagamentos DECIMAL(10,2),
+    Numero_de_compras INT
+    ,
+  FOREIGN KEY (SamsungAccont_id) REFERENCES tbl_acr(SamsungAccont_id)
+);
